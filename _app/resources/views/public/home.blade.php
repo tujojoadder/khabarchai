@@ -2456,7 +2456,7 @@
                 <div class="hero-copy">
                     <span class="pill rise" style="--i:0"><span class="dot" aria-hidden="true"></span>আপনার বাজেটের
                         বন্ধু <b>KhabarChai</b></span>
-                    <h1><span class="line rise" style="--i:1"><span class="c-green">ভালো খাবার।</span></span><span
+                    <h1><span class="line rise" style="--i:1"><span class="c-green">ভালো খাবার</span></span><span
                             class="line rise" style="--i:2"><span class="c-orange squiggle">কম
                                 খরচ।</span></span><span class="line sub rise" style="--i:3">প্রতিদিন, আপনার
                             কাছেই।</span></h1>
@@ -2603,7 +2603,7 @@
                         href="#questions">প্রশ্ন ও উত্তর</a><a class="footer-cta"
                         href="{{ route('user.home') }}">খাবার খুঁজুন</a></nav>
             </div>
-            
+
         </div>
     </footer>
     <div class="dock" role="navigation" aria-label="অ্যাপ নেভিগেশন">
@@ -2796,4 +2796,3 @@
 </body>
 
 </html>
-
