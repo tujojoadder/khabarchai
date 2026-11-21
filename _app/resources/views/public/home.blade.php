@@ -2458,7 +2458,7 @@
                         বন্ধু <b>KhabarChai</b></span>
                     <h1><span class="line rise" style="--i:1"><span class="c-green">ভালো খাবার</span></span><span
                             class="line rise" style="--i:2"><span class="c-orange squiggle">কম
-                                খরচ।</span></span><span class="line sub rise" style="--i:3">প্রতিদিন, আপনার
+                                খরচে।</span></span><span class="line sub rise" style="--i:3">প্রতিদিন, আপনার
                             কাছেই।</span></h1>
                     <p class="hero-lead rise" style="--i:4">ব্যস্ত জীবনে—কাছের দোকানের বাড়তি
                         ভালো খাবার খুঁজুন <b class="c-orange">সাশ্রয়ী দামে</b>। আপনার সাশ্রয় হোক, <b
