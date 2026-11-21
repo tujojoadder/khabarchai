@@ -2579,7 +2579,7 @@
                 <div class="cta-panel">
                     <div>
                         <h2>পরের বেলাটা সাশ্রয়ে হোক।</h2>
-                        <p>ভালো খাবার বেছে নিন। অপচয় কমাতে পাশে থাকুন।</p>
+                        <p>ভালো খাবার বেছে নিন। অপচয় কমাতে পাশে থাকুন। </p>
                     </div>
                     <a class="btn btn-light" href="{{ route('user.home') }}">কাছের খাবার দেখুন
                         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"
