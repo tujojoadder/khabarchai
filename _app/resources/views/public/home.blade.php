@@ -2603,7 +2603,7 @@
                         href="#questions">প্রশ্ন ও উত্তর</a><a class="footer-cta"
                         href="{{ route('user.home') }}">খাবার খুঁজুন</a></nav>
             </div>
-            
+
         </div>
     </footer>
     <div class="dock" role="navigation" aria-label="অ্যাপ নেভিগেশন">
@@ -2796,4 +2796,3 @@
 </body>
 
 </html>
-
