@@ -1,0 +1,90 @@
+/* =============================================================
+   CHECKOUT PAGE
+============================================================= */
+.checkout-block {
+    margin-bottom: 1.6rem;
+}
+.checkout-block h2 {
+    font-size: 1.02rem;
+    margin-bottom: 0.7rem;
+}
+.pickup-info-card {
+    display: flex;
+    gap: 0.9rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    align-items: flex-start;
+    box-shadow: var(--shadow-xs);
+}
+.pickup-info-card i {
+    color: var(--color-primary);
+    font-size: 1.1rem;
+    margin-top: 0.2rem;
+}
+.pickup-info-card strong {
+    display: block;
+    font-size: 0.95rem;
+    margin-bottom: 0.2rem;
+}
+.pickup-info-card span {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+}
+
+.payment-method-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+.payment-method-item {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.9rem 1rem;
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.18s var(--ease);
+}
+.payment-method-item:hover {
+    border-color: var(--color-primary-light);
+}
+.payment-method-item.selected {
+    border-color: var(--color-primary);
+    background: var(--color-primary-tint);
+}
+.pm-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+    flex: 0 0 40px;
+}
+.pm-info {
+    flex: 1;
+}
+.pm-info strong {
+    display: block;
+    font-size: 0.94rem;
+}
+.pm-info span {
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+}
+.pm-check {
+    color: var(--color-border-strong);
+    font-size: 1.2rem;
+    transition: color 0.18s var(--ease);
+}
+.payment-method-item.selected .pm-check {
+    color: var(--color-primary);
+}

@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /user/
+Disallow: /api/
+Disallow: /admin
+Disallow: /restaurant/
+Disallow: /account/
+Disallow: /support-image/
+Disallow: /_deploy/
+
+Sitemap: https://khabarchai.com/sitemap.xml

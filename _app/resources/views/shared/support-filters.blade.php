@@ -1,0 +1,8 @@
+<div class="support-card"><div class="support-card-body">
+    <form method="GET" action="{{ route($supportRoute) }}" class="support-filter">
+        <div><label for="support-q">{{ $role === 'admin' ? 'রেস্টুরেন্ট, টিকিট বা অর্ডার কোড' : 'টিকিট, অর্ডার কোড বা বিবরণ' }}</label><input id="support-q" name="q" class="form-control" maxlength="100" value="{{ $filters['q'] ?? '' }}" placeholder="নাম, #টিকিট, কোড বা বিবরণ দিয়ে খুঁজুন"></div>
+        <div><label for="support-status">অবস্থা</label><select id="support-status" name="status" class="form-select"><option value="">সব অবস্থা</option>@foreach(\App\Models\SupportRequest::STATUS_LABELS as $key=>$label)<option value="{{ $key }}" @selected(($filters['status'] ?? '') === $key)>{{ $label }}</option>@endforeach</select></div>
+        <div><label for="support-category">সমস্যার ধরন</label><select id="support-category" name="category" class="form-select"><option value="">সব ধরন</option>@foreach($categories as $key=>$label)<option value="{{ $key }}" @selected(($filters['category'] ?? '') === $key)>{{ $label }}</option>@endforeach</select></div>
+        <div class="support-filter-footer"><label class="support-urgent" for="support-urgent"><input id="support-urgent" type="checkbox" name="urgent" value="1" @checked(($filters['urgent'] ?? '') === '1')><span>শুধু জরুরি অনুরোধ</span></label><div class="support-actions"><a class="support-button secondary" href="{{ route($supportRoute) }}">ফিল্টার মুছুন</a><button class="support-button" type="submit"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> খুঁজুন</button></div></div>
+    </form>
+</div></div>

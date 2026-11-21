@@ -1,0 +1,411 @@
+/* =============================================================
+   SHOP PROFILE PAGE
+============================================================= */
+.shop-cover-wrap {
+    position: relative;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+}
+.shop-cover-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.shop-cover-fade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(31, 23, 17, 0.55),
+        rgba(31, 23, 17, 0) 55%
+    );
+}
+.shop-cover-actions {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    right: 1rem;
+    display: flex;
+    justify-content: space-between;
+    z-index: 2;
+}
+.shop-cover-actions .right-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.shop-id-card {
+    position: relative;
+    margin: -3.4rem 1rem 0;
+    background: var(--color-surface);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-border);
+    padding: 1.2rem 1.15rem 1.35rem;
+    z-index: 2;
+}
+.shop-id-top {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+.shop-logo {
+    width: 74px;
+    height: 74px;
+    border-radius: var(--radius-lg);
+    object-fit: cover;
+    flex: 0 0 74px;
+    border: 3px solid var(--color-surface);
+    box-shadow: var(--shadow-sm);
+    margin-top: -2.6rem;
+    background: var(--color-surface);
+}
+.shop-id-name-row {
+    flex: 1;
+    min-width: 0;
+    padding-top: 0.1rem;
+}
+.shop-id-name-row h1 {
+    font-size: 1.28rem;
+    margin: 0 0 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.shop-category-tag {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--color-accent-dark);
+    background: var(--color-accent-tint);
+    padding: 0.22rem 0.6rem;
+    border-radius: var(--radius-pill);
+    margin-bottom: 0.4rem;
+}
+.shop-meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    font-size: 0.83rem;
+    color: var(--color-text-muted);
+}
+.shop-meta-line span {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+.shop-meta-line i {
+    color: var(--color-primary);
+}
+.shop-meta-line .stars i {
+    color: var(--color-accent-dark);
+}
+
+.shop-status-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+    flex-wrap: wrap;
+}
+.shop-status-pill {
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.32rem 0.75rem;
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+.shop-status-pill.open {
+    background: var(--color-success-tint);
+    color: var(--color-success);
+}
+.shop-status-pill.open::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-success);
+}
+.shop-status-pill.closed {
+    background: #f3e4e1;
+    color: var(--color-primary);
+}
+.shop-status-pill.closed::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-primary);
+}
+.shop-status-row .hours-text {
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+}
+
+.shop-action-row {
+    display: flex;
+    gap: 0.7rem;
+    margin-top: 1.1rem;
+}
+.shop-action-row .btn-brand,
+.shop-action-row .btn-ghost-brand {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    font-size: 0.88rem;
+}
+.shop-action-row .icon-btn {
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+}
+
+.shop-stats-strip {
+    display: flex;
+    margin: 1.1rem 1rem 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-xs);
+    overflow: hidden;
+}
+.shop-stats-strip .sstat {
+    flex: 1;
+    text-align: center;
+    padding: 0.85rem 0.4rem;
+    position: relative;
+}
+.shop-stats-strip .sstat:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 20%;
+    bottom: 20%;
+    width: 1px;
+    background: var(--color-border);
+}
+.shop-stats-strip .sstat strong {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    color: var(--color-primary);
+}
+.shop-stats-strip .sstat span {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    font-weight: bold;
+}
+/* LG devices and above */
+@media (min-width: 992px) {
+    .shop-stats-strip .sstat span {
+        font-size: 1rem;
+    }
+}
+
+.shop-info-card {
+    margin: 1.3rem 1rem 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 1.05rem 1.1rem;
+    box-shadow: var(--shadow-xs);
+}
+.shop-info-card p {
+    font-size: 0.88rem;
+    color: var(--color-text);
+    line-height: 1.75;
+    margin: 0 0 0.9rem;
+}
+.shop-info-row {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    font-size: 0.85rem;
+    padding: 0.5rem 0;
+    border-top: 1px dashed var(--color-border);
+}
+.shop-info-row:first-of-type {
+    border-top: 0;
+    padding-top: 0;
+}
+.shop-info-row i {
+    color: var(--color-primary);
+    width: 16px;
+    margin-top: 0.2rem;
+}
+.shop-info-row strong {
+    display: block;
+    font-size: 0.86rem;
+}
+.shop-info-row span {
+    display: block;
+    color: var(--color-text-muted);
+    font-size: 0.79rem;
+}
+
+.shop-tabs {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0 1rem;
+    margin: 1.4rem 0 0.9rem;
+    overflow-x: auto;
+}
+.shop-tabs button {
+    flex: 0 0 auto;
+    border: 1.5px solid var(--color-border);
+    background: var(--color-surface);
+    padding: 0.55rem 1.15rem;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: all 0.18s var(--ease);
+}
+.shop-tabs button:hover {
+    border-color: var(--color-primary-light);
+    color: var(--color-primary);
+}
+.shop-tabs button.active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+}
+.shop-tab-panel {
+    display: none;
+}
+.shop-tab-panel.active {
+    display: block;
+    animation: fade-in 0.25s var(--ease);
+}
+
+@media (min-width: 992px) {
+    .shop-cover-wrap {
+        border-radius: var(--radius-xl);
+        margin-top: 1rem;
+        aspect-ratio: 21/7;
+    }
+    .shop-id-card {
+        max-width: 920px;
+        margin: -3.6rem auto 0;
+    }
+    .shop-stats-strip,
+    .shop-info-card,
+    .shop-tabs {
+        max-width: 920px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .shop-tabs {
+        padding: 0;
+    }
+    .shop-stats-strip {
+        margin-top: 1.3rem;
+    }
+    .shop-info-card {
+        margin-top: 1.3rem;
+    }
+}
+
+/* =============================================================
+   FOLLOW BUTTON (inside shop header)
+============================================================= */
+.shop-id-top {
+    flex-wrap: wrap;
+}
+/* =============================================================
+   CONTACT ROW (Call + Directions)
+============================================================= */
+.shop-contact-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem;
+    margin-top: 1.1rem;
+}
+.shop-contact-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-width: 0;
+    padding: 0.7rem 0.85rem;
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    text-decoration: none;
+    transition:
+        border-color 0.2s var(--ease),
+        box-shadow 0.2s var(--ease),
+        transform 0.15s var(--ease);
+}
+.shop-contact-btn:hover {
+    border-color: var(--color-primary-light);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+    color: var(--color-text);
+}
+.shop-contact-btn:active {
+    transform: scale(0.98);
+}
+.shop-contact-btn .sc-icon {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.95rem;
+}
+.shop-contact-btn .sc-icon {
+    background: var(--color-primary);
+    color: #fff;
+}
+.shop-contact-btn .sc-text {
+    min-width: 0;
+}
+.shop-contact-btn .sc-text strong {
+    display: block;
+    font-size: 0.86rem;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.shop-contact-btn .sc-text small {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: bold;
+}
+@media (max-width: 374.98px) {
+    .shop-contact-btn {
+        padding: 0.6rem;
+        gap: 0.5rem;
+    }
+    .shop-contact-btn .sc-icon {
+        flex-basis: 34px;
+        width: 34px;
+        height: 34px;
+    }
+}
+
+/* Rating (star + score), shop naam-er niche */
+.shop-id-name-row .stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.83rem;
+    color: var(--color-text-muted);
+}
+.shop-id-name-row .stars i {
+    color: var(--color-accent-dark);
+}
+.shop-id-name-row .stars strong {
+    color: var(--color-text);
+}

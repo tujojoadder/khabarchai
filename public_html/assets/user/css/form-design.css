@@ -1,0 +1,447 @@
+/* ==========================================================================
+   ADMIN FORM DESIGN SYSTEM
+   Reusable across every create/edit form. Depends on the root tokens
+   already defined in style.css (--clr-*, --radius-*, --shadow-*, --font-*).
+   ========================================================================== */
+
+.form-page {
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+.form-page-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    flex-wrap: wrap;
+}
+.form-page-head h1 {
+    font-size: 1.4rem;
+    margin: 0 0 0.2rem;
+}
+.form-page-head p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--clr-ink-faint);
+}
+
+/* ---- section cards ---- */
+.form-section {
+    background: var(--clr-surface);
+    /* border: 1px solid var(--clr-border); */
+    /*  border-radius: var(--radius-lg); */
+    /* box-shadow: var(--shadow-sm); */
+    margin-bottom: -0.5rem;
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+}
+
+.form-section-head {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid var(--clr-border);
+    /*  background: var(--clr-surface-soft); */
+}
+.form-section-head .fs-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-sm);
+    background: var(--clr-primary-tint);
+    color: var(--clr-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+.form-section-head h2 {
+    font-size: 0.98rem;
+    margin: 0;
+}
+.form-section-head span {
+    display: block;
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 0.78rem;
+    color: var(--clr-ink-faint);
+    margin-top: 1px;
+}
+.form-section-body {
+    padding: 1.5rem;
+}
+
+/* ---- inputs ---- */
+.field-group {
+    margin-bottom: 1rem;
+}
+.field-group:last-child {
+    margin-bottom: 0;
+}
+.field-group label {
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--clr-ink);
+    margin-bottom: 0.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+.field-group label .req {
+    color: var(--clr-primary);
+}
+.field-group .form-control,
+.field-group .form-select {
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.9rem;
+    font-size: 0.88rem;
+    background: var(--clr-bg);
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease,
+        background 0.15s ease;
+}
+.field-group .form-control:focus,
+.field-group .form-select:focus {
+    border-color: var(--clr-primary);
+    box-shadow: 0 0 0 3px var(--clr-primary-tint);
+    background: var(--clr-surface);
+}
+.field-group .form-select:disabled,
+.field-group .form-control:disabled {
+    background: var(--clr-surface-soft);
+    color: var(--clr-ink-faint);
+    cursor: not-allowed;
+}
+.field-hint {
+    font-size: 0.76rem;
+    color: var(--clr-ink-faint);
+    margin-top: 0.3rem;
+}
+.field-error {
+    font-size: 0.76rem;
+    color: var(--clr-danger);
+    margin-top: 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+.field-group.has-error .form-control,
+.field-group.has-error .form-select {
+    border-color: var(--clr-danger);
+    background: var(--clr-danger-tint);
+}
+
+/* ---- cascading location row ---- */
+.location-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+@media (max-width: 767.98px) {
+    .location-row {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 575.98px) {
+    .form-section-body {
+        padding: 1rem;
+    }
+    .panel-body {
+        padding: 0rem;
+    }
+}
+.location-row .form-select.loading {
+    background-image: none;
+}
+
+/* ---- image dropzone ---- */
+.upload-dropzone {
+    position: relative;
+    border: 2px dashed var(--clr-border);
+    border-radius: var(--radius-md);
+    background: var(--clr-bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1.5rem 1rem;
+    cursor: pointer;
+    transition:
+        border-color 0.15s ease,
+        background 0.15s ease;
+    min-height: 150px;
+    overflow: hidden;
+}
+.upload-dropzone:hover,
+.upload-dropzone.dragover {
+    border-color: var(--clr-primary);
+    background: var(--clr-primary-tint);
+}
+.upload-dropzone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.upload-dropzone i {
+    font-size: 1.4rem;
+    color: var(--clr-ink-faint);
+    /* margin-bottom: 0.5rem; */
+}
+.upload-dropzone .dz-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--clr-ink);
+}
+.upload-dropzone .dz-sub {
+    font-size: 0.75rem;
+    color: var(--clr-ink-faint);
+    margin-top: 0.15rem;
+}
+.upload-dropzone.has-preview {
+    padding: 0;
+    border-style: solid;
+}
+.upload-dropzone.has-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+}
+.upload-dropzone .dz-remove {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(20, 17, 14, 0.65);
+    color: #fff;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    font-size: 0.75rem;
+    border: none;
+}
+.upload-dropzone.has-preview .dz-remove {
+    display: flex;
+}
+
+/* ---- toggle-style status pills (radio group for status) ---- */
+.status-pill-group {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+.status-pill-group input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+.status-pill-group label {
+    padding: 0.5rem 1.05rem;
+    border-radius: 999px;
+    border: 1px solid var(--clr-border);
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--clr-ink-soft);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    margin: 0;
+}
+.status-pill-group input:checked + label {
+    border-color: transparent;
+}
+.status-pill-group input#status-pending:checked + label {
+    background: var(--clr-accent-tint);
+    color: var(--clr-accent-dark);
+}
+.status-pill-group input#status-approved:checked + label {
+    background: var(--clr-success-tint);
+    color: var(--clr-success);
+}
+.status-pill-group input#status-rejected:checked + label {
+    background: var(--clr-danger-tint);
+    color: var(--clr-danger);
+}
+
+/* ---- switch row ---- */
+.switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-sm);
+    padding: 0.8rem 1rem;
+    background: var(--clr-bg);
+}
+.switch-row .sr-text strong {
+    display: block;
+    font-size: 0.85rem;
+}
+.switch-row .sr-text span {
+    font-size: 0.76rem;
+    color: var(--clr-ink-faint);
+}
+.switch-row .form-check-input {
+    width: 2.6rem;
+    height: 1.4rem;
+    cursor: pointer;
+}
+
+/* ---- sticky footer actions ---- */
+.form-footer-bar {
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: -0.5rem;
+}
+
+/* ---- exact location picker ---- */
+.location-pick-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.9rem;
+    background: var(--clr-bg);
+    font-size: 0.88rem;
+    color: var(--clr-ink-soft);
+    text-align: left;
+}
+.location-pick-btn:hover {
+    border-color: var(--clr-primary);
+}
+.location-pick-btn.is-set {
+    color: var(--clr-ink);
+    font-weight: 600;
+    border-color: var(--clr-success);
+    background: var(--clr-success-tint);
+}
+.location-pick-btn .lp-left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.location-pick-btn .lp-left i {
+    color: var(--clr-primary);
+}
+.location-pick-btn.is-set .lp-left i {
+    color: var(--clr-success);
+}
+
+.location-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1080;
+    background: var(--clr-surface);
+    display: flex;
+    flex-direction: column;
+}
+.location-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--clr-border);
+}
+.location-modal-titlebox strong {
+    display: block;
+    font-size: 0.95rem;
+}
+.location-modal-titlebox span {
+    font-size: 0.76rem;
+    color: var(--clr-ink-faint);
+}
+.location-modal-close,
+.location-modal-confirm {
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+.location-modal-close {
+    background: var(--clr-surface-soft);
+    color: var(--clr-ink);
+}
+.location-modal-confirm {
+    background: var(--clr-primary);
+    color: #fff;
+}
+.location-map-wrap {
+    position: relative;
+    flex: 1;
+}
+.location-map {
+    width: 100%;
+    height: 100%;
+}
+.locate-me-btn {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 1.2rem;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: none;
+    background: var(--clr-surface);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--clr-primary);
+    font-size: 2rem;
+}
+.location-modal-hint {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.78rem;
+    color: var(--clr-ink-faint);
+    border-top: 1px solid var(--clr-border);
+}
+
+/* ---- responsive back button (icon-only on small screens) ---- */
+.form-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+.form-back-btn i {
+    margin: 0;
+}
+.form-back-btn .fb-label {
+    display: inline;
+}
+
+@media (max-width: 575.98px) {
+    .form-back-btn {
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border-radius: var(--radius-sm);
+    }
+    .form-back-btn .fb-label {
+        display: none;
+    }
+}

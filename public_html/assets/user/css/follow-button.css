@@ -1,0 +1,80 @@
+.btn-follow {
+    flex: 1 1 100%;
+
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.4rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--color-primary);
+    background: var(--color-primary);
+    color: #fff;
+    box-shadow: var(--shadow-xs);
+    transition:
+        background 0.2s var(--ease),
+        color 0.2s var(--ease),
+        border-color 0.2s var(--ease),
+        transform 0.12s var(--ease),
+        box-shadow 0.2s var(--ease);
+}
+.btn-follow:hover {
+    box-shadow: var(--shadow-sm);
+    filter: brightness(1.05);
+}
+.btn-follow:active {
+    transform: scale(0.97);
+}
+.btn-follow:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+/* state: label + icon switch (no hover change) */
+.btn-follow .ico-unfollow,
+.btn-follow .lbl-unfollow {
+    display: none;
+}
+.btn-follow.is-following .ico-follow,
+.btn-follow.is-following .lbl-follow {
+    display: none;
+}
+.btn-follow.is-following .ico-unfollow,
+.btn-follow.is-following .lbl-unfollow {
+    display: inline-block;
+}
+
+/* Following -> soft gray button, Facebook style ("আনফলো করুন") */
+.btn-follow.is-following {
+    background: #e9e4de;
+    border-color: transparent;
+    color: var(--color-text);
+    box-shadow: none;
+}
+.btn-follow.is-following:hover {
+    background: #ddd7cf;
+    border-color: transparent;
+    color: var(--color-text);
+    filter: none;
+}
+
+/* Tablet / desktop: follow button sits at the right of the header */
+@media (min-width: 576px) {
+    .btn-follow {
+        flex: 0 0 auto;
+        margin-top: 0;
+        align-self: flex-start;
+        min-height: 42px;
+        padding: 0.6rem 1.25rem;
+        font-size: 0.86rem;
+    }
+}
+
+
+.follow-form{position:relative;z-index:2;margin:0;flex:1 1 100%}.follow-form .btn-follow{width:100%}.follow-card-foot .follow-form{flex:0 0 auto}.follow-card-foot .btn-follow{min-height:40px;padding:.6rem 1rem;font-size:.85rem}@media(min-width:576px){.shop-id-top .follow-form{flex:0 0 auto;align-self:flex-start}}

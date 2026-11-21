@@ -1,0 +1,1 @@
+<script src="{{ asset('assets/js/session-guard.js') }}" data-login-user="{{ route('user.login') }}" data-login-restaurant="{{ route('restaurant.login') }}" data-login-admin="{{ route('admin.login') }}"></script>

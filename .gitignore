@@ -1,0 +1,84 @@
+# Khabarchai root: place this beside _app/ and public_html/.
+# Ignore rules do not remove files already tracked or committed in Git history.
+
+# Environment files; .env.example must contain no real credentials.
+.env
+.env.*
+!.env.example
+
+# Dependencies and package-manager credentials/logs, at any level.
+vendor/
+node_modules/
+auth.json
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Test runner output.
+.phpunit.cache/
+.phpunit.result.cache
+
+# Laravel generated bootstrap files; keep existing directory placeholders.
+/_app/bootstrap/cache/**
+!/_app/bootstrap/cache/**/
+!/_app/bootstrap/cache/**/.gitignore
+
+# Runtime storage: sessions, compiled views, cache, logs, keys and uploads.
+# Includes restaurant/food-listing images and private support files.
+/_app/storage/**
+!/_app/storage/**/
+!/_app/storage/**/.gitignore
+
+# Development hot-server markers and server-specific storage links/copies.
+/public_html/hot
+/public_html/storage
+/_app/public/hot
+/_app/public/storage
+
+# Alternative public upload locations, if used.
+/public_html/uploads/
+/_app/public/uploads/
+
+# Keep public assets and build output for this exported live application.
+# The supplied tree contains no package.json or verified asset build pipeline.
+# Do not ignore public_html/assets, public_html/build or public_html/errors.
+
+# Hosting logs, statistics and generated certificate-validation files.
+/logs/
+/stats/
+/public_html/stats/
+/public_html/.well-known/
+*.log
+
+# Local databases, database dumps and backup archives.
+# If a .sql file is intentional source, review it before adding an exception.
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.sql
+*.sql.gz
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+/backups/
+/_app/backups/
+
+# Local development configuration, credentials and editor files.
+Homestead.json
+Homestead.yaml
+sftp.json
+.fleet/
+.idea/
+.vscode/
+.ssh/
+*.pem
+*.key
+.git1
+.DS_Store
+Thumbs.db
+
+# Keep application source, migration PHP files, composer.json and composer.lock.
+# Keep .htaccess, index.php, CSS/JS/images, error pages and service workers.

@@ -1,0 +1,35 @@
+# Apache 2.4 / LiteSpeed. Requires AllowOverride and mod_rewrite.
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+RewriteEngine On
+
+# ACME remains available; hidden files everywhere else are private.
+RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L,NC]
+RewriteRule ^(?:_app|app|bootstrap|config|database|resources|routes|vendor|tests|security)(?:/|$) - [F,L,NC]
+RewriteRule ^storage/support(?:/|$) - [F,L,NC]
+RewriteRule (?:^|/)(?:error_log|composer\.(?:json|lock)|artisan|phpunit\.xml|package(?:-lock)?\.json)$ - [F,L,NC]
+RewriteRule \.(?:log|sql|sqlite3?|bak|old|orig|ini|env|zip|tar|gz|7z)(?:/|$) - [F,L,NC]
+# Only the front controller may execute PHP; reject upload scripts and path-info.
+RewriteRule ^(?!index\.php$).*\.(?:php[0-9]*|phtml|pht|phar|phps|cgi|pl|sh|shtml)(?:[./]|$) - [F,L,NC]
+
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} (.+)/$
+RewriteRule ^ %1 [L,R=301]
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [L]
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+ErrorDocument 400 /errors/400.html
+ErrorDocument 403 /errors/403.html
+ErrorDocument 404 /errors/404.html
+ErrorDocument 500 /errors/500.html
+ErrorDocument 502 /errors/502.html
+ErrorDocument 503 /errors/503.html
+ErrorDocument 504 /errors/504.html
