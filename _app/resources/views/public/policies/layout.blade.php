@@ -76,11 +76,6 @@
         <section class="pol-hero">
             <div class="wrap">
                 <div class="pol-card">
-                    <span class="pol-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
-                            <path d="m9 12 2 2 4-4" />
-                        </svg>Legal · আইনি তথ্য</span>
                     <h1>@yield('heading_bn')<small>@yield('heading_en')</small></h1>
                     <p class="pol-date">সর্বশেষ হালনাগাদ: ২৯ নভেম্বর ২০২৬ · Last updated: 29 November 2026</p>
 
@@ -96,7 +91,6 @@
                         <button type="button" data-lang="en" aria-pressed="false">English</button>
                     </div>
                 </div>
-                @yield('highlights')
             </div>
         </section>
 

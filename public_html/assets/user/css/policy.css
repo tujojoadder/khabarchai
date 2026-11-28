@@ -200,25 +200,8 @@ button:focus-visible {
   position: relative;
   z-index: 1;
 }
-.pol-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.4;
-}
-.pol-badge svg {
-  width: 16px;
-  height: 16px;
-  color: var(--lime);
-}
 .pol-card h1 {
-  margin-top: 16px;
+  margin-top: 0;
   font-size: clamp(1.9rem, 4vw, 2.8rem);
   color: var(--ink-2);
 }
@@ -293,54 +276,6 @@ button:focus-visible {
 .pol-lang button[aria-pressed="true"] {
   background: var(--ink);
   color: #fff;
-}
-
-.pol-highlights {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  margin: 16px 0 0;
-}
-.hl {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 18px;
-  border-radius: 22px;
-  background: #fff;
-  border: 1px solid var(--line);
-  transition:
-    transform 0.3s var(--ease),
-    box-shadow 0.3s;
-}
-.hl:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 18px 30px -22px rgba(17, 41, 28, 0.5);
-}
-.hl-ico {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  margin-bottom: 10px;
-  border-radius: 14px;
-  background: var(--sage);
-  color: var(--leaf);
-}
-.hl-ico svg {
-  width: 22px;
-  height: 22px;
-}
-.hl b {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  line-height: 1.4;
-  color: var(--ink-2);
-}
-.hl small {
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--muted);
 }
 
 .pol-head {
@@ -552,9 +487,6 @@ button:focus-visible {
   .pol-lang {
     display: flex;
   }
-  .pol-highlights {
-    grid-template-columns: repeat(2, 1fr);
-  }
   .p-row {
     grid-template-columns: 1fr;
   }
@@ -609,9 +541,6 @@ button:focus-visible {
   }
   .p-col {
     padding: 20px 20px;
-  }
-  .hl {
-    padding: 14px;
   }
   .footer-top {
     flex-direction: column;

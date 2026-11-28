@@ -8,47 +8,6 @@
 @section('heading_bn', 'গোপনীয়তা নীতি')
 @section('heading_en', 'Privacy Policy')
 
-@section('highlights')
-    <div class="pol-highlights">
-        <div class="hl">
-            <span class="hl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="9" />
-                    <path d="m5.6 5.6 12.8 12.8" />
-                </svg></span>
-            <b>তথ্য বিক্রি করি না</b>
-            <small>We never sell your data</small>
-        </div>
-        <div class="hl">
-            <span class="hl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="6" width="18" height="13" rx="3" />
-                    <path d="M3 10h18M7 15h3" />
-                </svg></span>
-            <b>কার্ড/PIN রাখি না</b>
-            <small>No card details stored</small>
-        </div>
-        <div class="hl">
-            <span class="hl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="5" y="11" width="14" height="9" rx="2" />
-                    <path d="M8 11V8a4 4 0 0 1 8 0v3" />
-                </svg></span>
-            <b>HTTPS ও হ্যাশ করা পাসওয়ার্ড</b>
-            <small>Secure connection &amp; hashed passwords</small>
-        </div>
-        <div class="hl">
-            <span class="hl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="8" r="4" />
-                    <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
-                </svg></span>
-            <b>আপনার প্রোফাইল আপনার হাতে</b>
-            <small>You control your profile</small>
-        </div>
-    </div>
-@endsection
-
 @section('content')
     <section class="p-row">
         <div class="p-col" lang="bn">
@@ -237,8 +196,7 @@
     <section class="p-row">
         <div class="p-col" lang="bn">
             <h2><span class="num">১০</span>যোগাযোগ</h2>
-            <p>গোপনীয়তা-সংক্রান্ত প্রশ্ন বা অনুরোধ: ইমেইল: <a href="mailto:{{ $mail }}">{{ $mail }}</a>
-            </p>
+            <p>গোপনীয়তা-সংক্রান্ত প্রশ্ন বা অনুরোধ: ইমেইল: <a href="mailto:{{ $mail }}">{{ $mail }}</a></p>
         </div>
         <div class="p-col" lang="en">
             <h2><span class="num">10</span>Contact</h2>
