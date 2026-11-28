@@ -21,6 +21,8 @@ class SettingController extends Controller
             'advance_percent' => ['required', 'integer', 'min:10', 'max:100'],
             'commission_percent' => ['required', 'numeric', 'decimal:0,2', 'min:0', 'max:100', 'lte:advance_percent'],
             'minimum_payout_amount' => ['required', 'numeric', 'decimal:0,2', 'min:0', 'max:1000000'],
+            // SSLCommerz rejects anything below 10 BDT, so the floor is 10
+            'minimum_online_payment' => ['required', 'numeric', 'decimal:0,2', 'min:10', 'max:500000'],
         ]);
         DB::transaction(function () use ($data) {
             foreach ($data as $key => $value) {

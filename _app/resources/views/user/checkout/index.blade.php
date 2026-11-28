@@ -85,11 +85,19 @@
                     </div>
                 </div>
 
+                @if ($belowMinPayment)
+                    <div class="alert alert-warning mt-3 mb-0">
+                        অনলাইনে ন্যূনতম {{ $money($minOnlinePayment) }} পরিশোধ করতে হয়। এই অর্ডারের অগ্রিম এর চেয়ে কম,
+                        তাই পরিমাণ বাড়িয়ে নিন।
+                    </div>
+                @endif
+
                 <form method="POST" action="{{ route('user.checkout.store', $cart) }}" id="checkout-form">
                     @csrf
                 </form>
 
-                <button type="submit" form="checkout-form" class="btn-brand btn-block mt-3 d-none d-lg-block pay-btn">
+                <button type="submit" form="checkout-form" class="btn-brand btn-block mt-3 d-none d-lg-block pay-btn"
+                    @disabled($belowMinPayment)>
                     অর্ডার নিশ্চিত করুন — {{ $money($pricing['pay_now']) }}
                 </button>
             </div>
@@ -101,7 +109,8 @@
             <strong>{{ $money($pricing['pay_now']) }}</strong>
             <span>এখন পরিশোধ ({{ $pricing['advance_percent'] }}% অগ্রিম)</span>
         </div>
-        <button type="submit" form="checkout-form" class="btn-brand pay-btn">অর্ডার নিশ্চিত করুন</button>
+        <button type="submit" form="checkout-form" class="btn-brand pay-btn" @disabled($belowMinPayment)>অর্ডার নিশ্চিত
+            করুন</button>
     </div>
 @endsection
 

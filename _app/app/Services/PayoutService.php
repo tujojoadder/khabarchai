@@ -25,7 +25,7 @@ use Illuminate\Support\Facades\DB;
  *  Gateway costs are borne only by the platform.
  *  Unassigned older settled orders join the next generated closed week.
  *
- *  MINIMUM PAYOUT (SiteSetting 'minimum_payout_amount', default 500):
+ *  MINIMUM PAYOUT (SiteSetting 'minimum_payout_amount', default 100):
  *    (ei soptaher net + ager jhule thaka taka)  >= minimum  -> status 'pending'  (admin pay korbe)
  *    (ei soptaher net + ager jhule thaka taka)  <  minimum  -> status 'carried'  (porer soptahe jog hobe)
  *    Carry hoy chain-e: 'carried' record porer soptaher record-e carried_to_payout_id diye bandha thake.
@@ -47,7 +47,7 @@ class PayoutService
 
     public static function minimumPayout(): float
     {
-        return max(0, (float) SiteSetting::get('minimum_payout_amount', 500));
+        return max(0, (float) SiteSetting::get('minimum_payout_amount', 100));
     }
 
     /** Ei soptaher (settled) order-er hishab, live DB theke */
@@ -59,10 +59,10 @@ class PayoutService
         if ($unassigned || $onlyIds !== null || $payoutId !== null) {
             $row = Order::query()
                 ->where('restaurant_id', $restaurantId)
-                ->when($onlyIds !== null, fn ($q) => $q->whereIn('id', $onlyIds))
+                ->when($onlyIds !== null, fn($q) => $q->whereIn('id', $onlyIds))
                 ->where('payment_status', 'paid')
                 ->whereIn('status', self::COUNTED_STATUSES)
-                ->when($payoutId !== null, fn ($q) => $q->where('restaurant_payout_id', $payoutId), fn ($q) => $q->when($unassigned, fn ($q) => $q->whereNull('restaurant_payout_id')->where('pickup_date', '<=', $end->toDateString()), fn ($q) => $q->whereBetween('pickup_date', [$weekStart->toDateString(), $end->toDateString()])))
+                ->when($payoutId !== null, fn($q) => $q->where('restaurant_payout_id', $payoutId), fn($q) => $q->when($unassigned, fn($q) => $q->whereNull('restaurant_payout_id')->where('pickup_date', '<=', $end->toDateString()), fn($q) => $q->whereBetween('pickup_date', [$weekStart->toDateString(), $end->toDateString()])))
                 ->selectRaw("
                 COUNT(*) AS orders_count,
                 COALESCE(SUM(commission_amount), 0) AS frozen_commission,
@@ -155,7 +155,7 @@ class PayoutService
 
         $number = preg_replace('/\s+/', '', (string) $shop->payout_account_number);
 
-        return $name.' •••'.substr($number, -4);
+        return $name . ' •••' . substr($number, -4);
     }
 
     /** Je 'carried' record-gulo ekhono kothao jog hoyni (ager soptahgulo theke) */
@@ -165,7 +165,7 @@ class PayoutService
             ->where('restaurant_id', $restaurantId)
             ->where('status', 'carried')
             ->whereNull('carried_to_payout_id')
-            ->when($beforeWeek, fn ($q) => $q->where('week_start', '<', $beforeWeek->toDateString()));
+            ->when($beforeWeek, fn($q) => $q->where('week_start', '<', $beforeWeek->toDateString()));
     }
 
     /**
