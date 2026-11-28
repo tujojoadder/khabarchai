@@ -177,8 +177,9 @@ class CartController extends Controller
             'quantity' => $cart->quantity,
             'max' => max(1, min(99, (int) $food->remaining_quantity)),
             'purchasable' => $cart->isPurchasable(),
-            'line_text' => 'মোট '.$this->money($p['subtotal'])
-                .' · অগ্রিম '.$p['advance_percent'].'% = '.$this->money($p['advance']),
+            'line_text' => 'মোট ' . $this->money($p['subtotal'])
+                . ' · অগ্রিম ' . $p['advance_percent'] . '% = ' . $this->money($p['advance'])
+                . ($p['below_minimum'] ? ' · ন্যূনতম অর্ডার ' . $this->money($p['minimum_online']) . ', পরিমাণ বাড়ান' : ''),
             'count' => $this->cartCount($request),
         ];
     }
@@ -191,7 +192,7 @@ class CartController extends Controller
 
     private function money(float|int|string $n): string
     {
-        return '৳'.rtrim(rtrim(number_format((float) $n, 2), '0'), '.');
+        return '৳' . rtrim(rtrim(number_format((float) $n, 2), '0'), '.');
     }
 
     private function ensureOwner(Request $request, Cart $cart): void
@@ -211,8 +212,10 @@ class CartController extends Controller
     private function ensureAvailable(FoodListing $food): void
     {
         $shop = $food->restaurant;
-        if (! $shop || $shop->status !== 'approved' || $shop->is_blocked ||
-            ! $food->isAvailable()) {
+        if (
+            ! $shop || $shop->status !== 'approved' || $shop->is_blocked ||
+            ! $food->isAvailable()
+        ) {
             throw ValidationException::withMessages(['cart' => 'এই আইটেমটি এখন আর পাওয়া যাচ্ছে না।']);
         }
     }

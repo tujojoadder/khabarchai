@@ -34,16 +34,11 @@ class CheckoutController extends Controller
                 ->withErrors(['cart' => 'এই আইটেমটি এখন আর পাওয়া যাচ্ছে না।']);
         }
 
-        $pricing = $cart->pricing();
-        $minOnlinePayment = SiteSetting::minimumOnlinePayment();
-
         return view('user.checkout.index', [
             'cart' => $cart,
             'food' => $cart->foodListing,
             'shop' => $cart->foodListing->restaurant,
-            'pricing' => $pricing,
-            'minOnlinePayment' => $minOnlinePayment,
-            'belowMinPayment' => $pricing['pay_now'] < $minOnlinePayment,
+            'pricing' => $cart->pricing(),
         ]);
     }
 
@@ -110,12 +105,17 @@ class CheckoutController extends Controller
                 throw ValidationException::withMessages(['cart' => 'অগ্রিম কমিশনের চেয়ে কম বা gateway সীমার বেশি হতে পারবে না।']);
             }
 
-            // Admin setting 'minimum_online_payment' (never below the gateway's 10 BDT floor)
-            $minOnlinePayment = SiteSetting::minimumOnlinePayment();
-            if ($p['pay_now'] < $minOnlinePayment) {
-                $minText = rtrim(rtrim(number_format($minOnlinePayment, 2, '.', ''), '0'), '.');
+            // Minimum order amount = admin setting 'minimum_online_payment'
+            if ($p['below_minimum']) {
+                $minText = rtrim(rtrim(number_format($p['minimum_online'], 2, '.', ''), '0'), '.');
                 throw ValidationException::withMessages([
-                    'cart' => 'অনলাইনে ন্যূনতম ৳' . $minText . ' পরিশোধ করতে হয়। অগ্রিমের পরিমাণ এর চেয়ে কম হওয়ায় এই অর্ডারটি করা যাচ্ছে না, পরিমাণ বাড়িয়ে নিন।',
+                    'cart' => 'ন্যূনতম অর্ডার ৳' . $minText . '। এর কম মূল্যের অর্ডার করা যায় না, পরিমাণ বাড়িয়ে নিন।',
+                ])->redirectTo(route('user.cart'));
+            }
+
+            if ($p['pay_now'] < OrderPaymentService::MIN_GATEWAY_AMOUNT) {
+                throw ValidationException::withMessages([
+                    'cart' => 'অনলাইনে ন্যূনতম ৳' . OrderPaymentService::MIN_GATEWAY_AMOUNT . ' পরিশোধ করতে হয়। অর্ডারের মোট মূল্য এর চেয়ে কম হওয়ায় এই অর্ডারটি করা যাচ্ছে না, পরিমাণ বাড়িয়ে নিন।',
                 ])->redirectTo(route('user.cart'));
             }
 

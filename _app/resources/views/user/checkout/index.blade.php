@@ -85,10 +85,16 @@
                     </div>
                 </div>
 
-                @if ($belowMinPayment)
+                @if ($pricing['below_minimum'])
                     <div class="alert alert-warning mt-3 mb-0">
-                        অনলাইনে ন্যূনতম {{ $money($minOnlinePayment) }} পরিশোধ করতে হয়। এই অর্ডারের অগ্রিম এর চেয়ে কম,
-                        তাই পরিমাণ বাড়িয়ে নিন।
+                        ন্যূনতম অর্ডার {{ $money($pricing['minimum_online']) }}। এর কম মূল্যের অর্ডার করা যায় না, কার্টে
+                        পরিমাণ বাড়িয়ে নিন।
+                    </div>
+                @elseif ($pricing['advance_raised'])
+                    <div class="pickup-window-note mt-3">
+                        <i class="fa-solid fa-circle-info"></i>
+                        ন্যূনতম অনলাইন পেমেন্ট {{ $money($pricing['minimum_online']) }} হওয়ায় এখন এই পরিমাণ পরিশোধ করতে
+                        হবে।
                     </div>
                 @endif
 
@@ -97,7 +103,7 @@
                 </form>
 
                 <button type="submit" form="checkout-form" class="btn-brand btn-block mt-3 d-none d-lg-block pay-btn"
-                    @disabled($belowMinPayment)>
+                    @disabled($pricing['below_minimum'])>
                     অর্ডার নিশ্চিত করুন — {{ $money($pricing['pay_now']) }}
                 </button>
             </div>
@@ -109,7 +115,7 @@
             <strong>{{ $money($pricing['pay_now']) }}</strong>
             <span>এখন পরিশোধ ({{ $pricing['advance_percent'] }}% অগ্রিম)</span>
         </div>
-        <button type="submit" form="checkout-form" class="btn-brand pay-btn" @disabled($belowMinPayment)>অর্ডার নিশ্চিত
+        <button type="submit" form="checkout-form" class="btn-brand pay-btn" @disabled($pricing['below_minimum'])>অর্ডার নিশ্চিত
             করুন</button>
     </div>
 @endsection

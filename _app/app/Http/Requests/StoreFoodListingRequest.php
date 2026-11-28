@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Carbon\Carbon;
+use App\Models\SiteSetting;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
 
@@ -34,6 +35,9 @@ class StoreFoodListingRequest extends FormRequest
     public function rules(): array
     {
         $maxImageKb = 5120; // 5MB — keep in sync with frontend guard
+        // Selling price can never be below the admin's minimum online payment,
+        // so every order's subtotal is always >= that minimum.
+        $minPrice = SiteSetting::minimumOnlinePayment();
 
         return [
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', "max:{$maxImageKb}"],
@@ -47,7 +51,7 @@ class StoreFoodListingRequest extends FormRequest
             'item_unit_id' => ['required', 'exists:item_units,id'],    // সেই পরিমাণের একক (পিস/কেজি)
 
             'original_price' => ['required', 'numeric', 'min:0.01', 'max:999999.99', 'decimal:0,2'],
-            'discounted_price' => ['required', 'numeric', 'min:0.01', 'max:999999.99', 'decimal:0,2', 'lte:original_price'],
+            'discounted_price' => ['required', 'numeric', "min:{$minPrice}", 'max:999999.99', 'decimal:0,2', 'lte:original_price'],
 
             'pickup_date' => ['required', 'date', 'after_or_equal:today'],
             'pickup_start_time' => ['required', 'date_format:H:i'],
@@ -66,7 +70,7 @@ class StoreFoodListingRequest extends FormRequest
             if ($v->errors()->isNotEmpty()) {
                 return;
             }
-            $end = Carbon::parse($this->pickup_date.' '.$this->pickup_end_time);
+            $end = Carbon::parse($this->pickup_date . ' ' . $this->pickup_end_time);
             if ($end->isPast()) {
                 $v->errors()->add('pickup_end_time', 'পিকআপের শেষ সময় ভবিষ্যতে দিন।');
             }
@@ -87,6 +91,7 @@ class StoreFoodListingRequest extends FormRequest
             'item_unit_id.exists' => 'সঠিক একক নির্বাচন করুন।',
             'original_price.required' => 'আসল মূল্য দিতে হবে।',
             'discounted_price.required' => 'ছাড়ের মূল্য দিতে হবে।',
+            'discounted_price.min' => 'ছাড়ের মূল্য কমপক্ষে ৳' . rtrim(rtrim(number_format(SiteSetting::minimumOnlinePayment(), 2, '.', ''), '0'), '.') . ' হতে হবে।',
             'discounted_price.lte' => 'ছাড়ের মূল্য আসল মূল্যের চেয়ে বেশি হতে পারবে না।',
             'pickup_date.required' => 'পিকআপ তারিখ দিতে হবে।',
             'pickup_date.after_or_equal' => 'পিকআপ তারিখ আজকের আগে হতে পারবে না।',

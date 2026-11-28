@@ -47,17 +47,42 @@ class Cart extends Model
         $subtotal = (Money::minor($this->foodListing->discounted_price) * (int) $this->quantity) / 100;
         $rates = SiteSetting::checkoutRates();
         $percent = $rates['advance_percent'];
-        $advance = Money::percentage($subtotal, $percent);
+        $percentAdvance = Money::percentage($subtotal, $percent);
+
+        // Admin setting 'minimum_online_payment' is BOTH the minimum online payment and the minimum
+        // order amount: an order whose subtotal is below it cannot be placed ('below_minimum').
+        // If the percentage-based advance is smaller, the customer pays the minimum instead
+        // (never more than the subtotal itself).
+        // advance / due / commission are stored as AMOUNTS on the order, so payouts, refunds,
+        // no-show and reports all keep working with the raised advance.
+        $subtotalMinor = Money::minor($subtotal);
+        $percentMinor = Money::minor($percentAdvance);
+        $minimumOnline = SiteSetting::minimumOnlinePayment();
+        $advanceMinor = max($percentMinor, min(Money::minor($minimumOnline), $subtotalMinor));
+        $raised = $advanceMinor > $percentMinor;
+        $dueMinor = $subtotalMinor - $advanceMinor;
+
+        // orders.advance_percent is an integer snapshot used for display ("X% advance") only.
+        $effectivePercent = $percent;
+        if ($raised && $subtotalMinor > 0) {
+            $effectivePercent = $dueMinor > 0
+                ? max(1, min(99, (int) round($advanceMinor * 100 / $subtotalMinor)))
+                : 100;
+        }
 
         return [
             'unit_price' => $unit,
             'subtotal' => $subtotal,
-            'advance_percent' => $percent,
-            'advance' => $advance,
+            'advance_percent' => $effectivePercent,
+            'configured_advance_percent' => $percent,
+            'advance_raised' => $raised,
+            'minimum_online' => $minimumOnline,
+            'below_minimum' => $subtotalMinor < Money::minor($minimumOnline),
+            'advance' => $advanceMinor / 100,
             'commission_percent' => $rates['commission_percent'],
             'commission_amount' => Money::percentage($subtotal, $rates['commission_percent']),
-            'pay_now' => $advance,
-            'due' => (Money::minor($subtotal) - Money::minor($advance)) / 100,
+            'pay_now' => $advanceMinor / 100,
+            'due' => $dueMinor / 100,
         ];
     }
 }

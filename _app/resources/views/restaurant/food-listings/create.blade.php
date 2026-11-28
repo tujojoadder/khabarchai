@@ -36,7 +36,8 @@
         </div>
         <div class="mb-3">
             <label class="form-label">খাবারের নাম</label>
-            <input type="text" name="name" value="{{ old('name') }}" class="form-control" placeholder="যেমন: চিকেন বিরিয়ানি বক্স" required>
+            <input type="text" name="name" value="{{ old('name') }}" class="form-control"
+                placeholder="যেমন: চিকেন বিরিয়ানি বক্স" required>
         </div>
         <div class="mb-3">
             <label class="form-label">বিবরণ</label>
@@ -82,13 +83,18 @@
         <div class="rest-price-box row g-3 mt-3">
             <div class="col-6">
                 <label class="form-label">আসল মূল্য (৳)</label>
-                <input type="number" name="original_price" step="0.01" min="0.01" max="999999.99" value="{{ old('original_price') }}" id="origPrice" class="form-control" placeholder="যেমন: 150"
+                <input type="number" name="original_price" step="0.01" min="0.01" max="999999.99"
+                    value="{{ old('original_price') }}" id="origPrice" class="form-control" placeholder="যেমন: 150"
                     required>
             </div>
             <div class="col-6">
                 <label class="form-label">ছাড়ের মূল্য (৳)</label>
-                <input type="number" name="discounted_price" step="0.01" min="0.01" max="999999.99" value="{{ old('discounted_price') }}" id="discPrice" class="form-control" placeholder="যেমন: 70"
+                <input type="number" name="discounted_price" step="0.01"
+                    min="{{ \App\Models\SiteSetting::minimumOnlinePayment() }}" max="999999.99"
+                    value="{{ old('discounted_price') }}" id="discPrice" class="form-control" placeholder="যেমন: 70"
                     required>
+                <small class="text-muted">ন্যূনতম
+                    ৳{{ rtrim(rtrim(number_format(\App\Models\SiteSetting::minimumOnlinePayment(), 2, '.', ''), '0'), '.') }}</small>
             </div>
             <div class="col-12">
                 <span class="rest-discount-badge" id="discBadge">ছাড়: 0%</span>
@@ -101,21 +107,27 @@
                 <label class="form-label">পিকআপ তারিখ</label>
                 <div class="input-group">
                     <span class="input-group-text"><i class="fa-regular fa-calendar"></i></span>
-                    <input type="date" name="pickup_date" id="pickupDate" class="form-control" min="{{ today()->toDateString() }}" value="{{ old('pickup_date', today()->toDateString()) }}" required>
+                    <input type="date" name="pickup_date" id="pickupDate" class="form-control"
+                        min="{{ today()->toDateString() }}" value="{{ old('pickup_date', today()->toDateString()) }}"
+                        required>
                 </div>
             </div>
             <div class="col-6">
                 <label class="form-label">শুরুর সময়</label>
                 <div class="input-group">
                     <span class="input-group-text"><i class="fa-regular fa-clock"></i></span>
-                    <input type="time" name="pickup_start_time" id="pickupStartTime" value="{{ old('pickup_start_time', substr($restaurant->opening_time ?? '19:00',0,5)) }}" class="form-control" required>
+                    <input type="time" name="pickup_start_time" id="pickupStartTime"
+                        value="{{ old('pickup_start_time', substr($restaurant->opening_time ?? '19:00', 0, 5)) }}"
+                        class="form-control" required>
                 </div>
             </div>
             <div class="col-6">
                 <label class="form-label">শেষ সময়</label>
                 <div class="input-group">
                     <span class="input-group-text"><i class="fa-regular fa-clock"></i></span>
-                    <input type="time" name="pickup_end_time" id="pickupEndTime" value="{{ old('pickup_end_time', substr($restaurant->closing_time ?? '21:00',0,5)) }}" class="form-control" required>
+                    <input type="time" name="pickup_end_time" id="pickupEndTime"
+                        value="{{ old('pickup_end_time', substr($restaurant->closing_time ?? '21:00', 0, 5)) }}"
+                        class="form-control" required>
                 </div>
             </div>
             <div class="col-12">

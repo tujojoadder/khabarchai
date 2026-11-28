@@ -34,12 +34,13 @@
                             value="{{ old('minimum_payout_amount', \App\Services\PayoutService::minimumPayout()) }}">
                         <p class="overview-note mt-2">সীমার নিচে থাকলে পরের সপ্তাহে যোগ হবে।</p>
                     </div>
-                    <div class="col-md-6"><label class="form-label" for="minimum-online-payment">কাস্টমারের ন্যূনতম অনলাইন
-                            পেমেন্ট (৳)</label><input id="minimum-online-payment" class="form-control" type="number"
+                    <div class="col-md-6"><label class="form-label" for="minimum-online-payment">ন্যূনতম অনলাইন পেমেন্ট ও
+                            ন্যূনতম অর্ডার (৳)</label><input id="minimum-online-payment" class="form-control" type="number"
                             name="minimum_online_payment" min="10" max="500000" step="0.01" required
                             value="{{ old('minimum_online_payment', \App\Models\SiteSetting::minimumOnlinePayment()) }}">
-                        <p class="overview-note mt-2">চেকআউটে অগ্রিমের পরিমাণ এর চেয়ে কম হলে কাস্টমার অর্ডার করতে পারবেন
-                            না। সর্বনিম্ন ৳১০ (পেমেন্ট গেটওয়ের সীমা)।</p>
+                        <p class="overview-note mt-2">এটাই ন্যূনতম অর্ডারের পরিমাণ: অর্ডারের মোট মূল্য এর কম হলে অর্ডার হবে
+                            না। অগ্রিমের শতাংশ এর চেয়ে কম হলে কাস্টমারকে এই পরিমাণই অনলাইনে দিতে হবে। সর্বনিম্ন ৳১০
+                            (পেমেন্ট গেটওয়ের সীমা)।</p>
                     </div>
                 </div>
                 @if (auth('admin')->user()->canAccess('settings.update'))
