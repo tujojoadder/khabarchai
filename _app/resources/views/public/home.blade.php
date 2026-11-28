@@ -2093,7 +2093,7 @@
 
             .dock {
                 display: grid;
-                grid-template-columns: 1fr 1fr 1fr 1.35fr;
+                grid-template-columns: 1fr 1fr 1fr 1.35fr 1fr;
                 align-items: center;
                 gap: 4px;
                 left: 12px;
@@ -2114,7 +2114,7 @@
                 gap: 2px;
                 min-height: 52px;
                 border-radius: 18px;
-                font-size: 12.5px;
+                font-size: 12px;
                 font-weight: 600;
                 line-height: 1.3;
                 color: var(--muted);
@@ -2141,16 +2141,16 @@
 
             .dock .tab-cta {
                 flex-direction: row;
-                gap: 8px;
-                font-size: 15px;
+                gap: 5px;
+                font-size: 14px;
                 color: #fff;
                 background: linear-gradient(135deg, #f26a2e, var(--orange-d));
                 box-shadow: 0 12px 22px -12px rgba(207, 67, 12, .9)
             }
 
             .dock .tab-cta svg {
-                width: 20px;
-                height: 20px
+                width: 18px;
+                height: 18px
             }
 
             .footer {
@@ -2437,6 +2437,7 @@
                 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="home-nav"
                     aria-label="মেনু খুলুন"><span></span><span></span><span></span></button>
                 <nav class="nav" id="home-nav" aria-label="প্রধান নেভিগেশন">
+                    <a href="{{ route('policy.terms') }}">শর্তাবলী</a>
                     <a href="#how-it-works">যেভাবে কাজ করে</a>
                     <a href="#questions">প্রশ্ন ও উত্তর</a>
 
@@ -2600,18 +2601,21 @@
                     <p>সাশ্রয়ে ভালো খাবার, অপচয় কমানোর অঙ্গীকার।</p>
                 </div>
                 <nav class="footer-nav" aria-label="ফুটার নেভিগেশন"><a href="#how-it-works">যেভাবে কাজ করে</a><a
-                        href="#questions">প্রশ্ন ও উত্তর</a><a class="footer-cta"
+                        href="#questions">প্রশ্ন ও উত্তর</a><a href="{{ route('policy.terms') }}">Terms &amp;
+                        Conditions</a><a href="{{ route('policy.refund') }}">Return &amp; Refund Policy</a><a
+                        href="{{ route('policy.privacy') }}">Privacy Policy</a><a
+                        href="{{ route('policy.delivery') }}">Delivery Policy</a><a class="footer-cta"
                         href="{{ route('user.home') }}">খাবার খুঁজুন</a></nav>
             </div>
 
         </div>
     </footer>
     <div class="dock" role="navigation" aria-label="অ্যাপ নেভিগেশন">
-        <a href="#home" data-spy="home" class="is-active" aria-current="true"><svg viewBox="0 0 24 24"
-                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 11.5 12 4l9 7.5M5 10v10h5v-6h4v6h5V10" />
-            </svg><span>হোম</span></a>
+        <a href="{{ route('policy.terms') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 3h7l5 5v13H7z" />
+                <path d="M14 3v5h5M10 13h6M10 17h6" />
+            </svg><span>শর্তাবলী</span></a>
         <a href="#how-it-works" data-spy="how-it-works"><svg viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                 aria-hidden="true">
@@ -2628,6 +2632,11 @@
                 <circle cx="11" cy="11" r="7" />
                 <path d="m20 20-3.5-3.5" />
             </svg><span>খুঁজুন</span></a>
+        <a href="#home" data-spy="home" class="is-active" aria-current="true"><svg viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 11.5 12 4l9 7.5M5 10v10h5v-6h4v6h5V10" />
+            </svg><span>হোম</span></a>
     </div>
     <script>
         (function() {

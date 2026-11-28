@@ -55,6 +55,12 @@ Route::middleware('guest:web')->group(function () {
 Route::get('/', [\App\Http\Controllers\PublicCatalogController::class, 'home'])->name('public.home');
 Route::get('/sitemap.xml', [\App\Http\Controllers\PublicCatalogController::class, 'sitemap'])->name('public.sitemap');
 
+// Hard-coded bilingual policy pages (no database).
+Route::view('/terms-and-conditions', 'public.policies.terms')->name('policy.terms');
+Route::view('/return-refund-policy', 'public.policies.refund')->name('policy.refund');
+Route::view('/privacy-policy', 'public.policies.privacy')->name('policy.privacy');
+Route::view('/delivery-policy', 'public.policies.delivery')->name('policy.delivery');
+
 // Fixed maintenance commands; admin session, CSRF and rate limiting required.
 Route::middleware(['auth:admin', 'auth.session', \App\Http\Middleware\EnsureAdminAccess::class])->group(function () {
     Route::get('/admin/maintenance/cache', [\App\Http\Controllers\Admin\CacheMaintenanceController::class, 'index'])->name('admin.cache.index');
@@ -83,4 +89,4 @@ Route::middleware(['auth:admin', 'auth.session', \App\Http\Middleware\EnsureAdmi
 });
 
 // Keep session-aware application navigation on unmatched URLs for guests and signed-in accounts.
-Route::fallback(fn () => abort(404))->name('errors.not-found');
+Route::fallback(fn() => abort(404))->name('errors.not-found');
