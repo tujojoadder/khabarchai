@@ -71,14 +71,14 @@ class SiteSetting extends Model
 
     /**
      * Minimum amount a customer must pay online at checkout (admin setting 'minimum_online_payment').
-     * Default 20; never below the gateway's own floor (SSLCommerz rejects < 10 BDT).
+     * Default 20, always a whole taka (rounded up); never below the gateway's floor (SSLCommerz rejects < 10 BDT).
      */
     public static function minimumOnlinePayment(): float
     {
         $value = static::get('minimum_online_payment', 20);
         $value = is_numeric($value) ? (float) $value : 20.0;
 
-        return round(max(OrderPaymentService::MIN_GATEWAY_AMOUNT, $value), 2);
+        return (float) ceil(max(OrderPaymentService::MIN_GATEWAY_AMOUNT, $value));
     }
 
     /** Customer gateway surcharge is always zero; the platform bears the actual fee. */

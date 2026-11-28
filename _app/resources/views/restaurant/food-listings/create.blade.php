@@ -83,18 +83,18 @@
         <div class="rest-price-box row g-3 mt-3">
             <div class="col-6">
                 <label class="form-label">আসল মূল্য (৳)</label>
-                <input type="number" name="original_price" step="0.01" min="0.01" max="999999.99"
+                <input type="number" name="original_price" step="1" min="1" max="999999"
                     value="{{ old('original_price') }}" id="origPrice" class="form-control" placeholder="যেমন: 150"
                     required>
             </div>
             <div class="col-6">
                 <label class="form-label">ছাড়ের মূল্য (৳)</label>
-                <input type="number" name="discounted_price" step="0.01"
-                    min="{{ \App\Models\SiteSetting::minimumOnlinePayment() }}" max="999999.99"
+                <input type="number" name="discounted_price" step="1"
+                    min="{{ \App\Models\SiteSetting::minimumOnlinePayment() }}" max="999999"
                     value="{{ old('discounted_price') }}" id="discPrice" class="form-control" placeholder="যেমন: 70"
                     required>
-                <small class="text-muted">ন্যূনতম
-                    ৳{{ rtrim(rtrim(number_format(\App\Models\SiteSetting::minimumOnlinePayment(), 2, '.', ''), '0'), '.') }}</small>
+                <small class="text-muted">ন্যূনতম ৳{{ number_format(\App\Models\SiteSetting::minimumOnlinePayment(), 0) }}
+                    · পূর্ণ টাকায় দিন</small>
             </div>
             <div class="col-12">
                 <span class="rest-discount-badge" id="discBadge">ছাড়: 0%</span>

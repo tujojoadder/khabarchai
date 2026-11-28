@@ -51,20 +51,22 @@ class Cart extends Model
 
         // Admin setting 'minimum_online_payment' is BOTH the minimum online payment and the minimum
         // order amount: an order whose subtotal is below it cannot be placed ('below_minimum').
-        // If the percentage-based advance is smaller, the customer pays the minimum instead
-        // (never more than the subtotal itself).
-        // advance / due / commission are stored as AMOUNTS on the order, so payouts, refunds,
-        // no-show and reports all keep working with the raised advance.
         $subtotalMinor = Money::minor($subtotal);
         $percentMinor = Money::minor($percentAdvance);
+
+        // Online payment is always a WHOLE taka: the percentage advance is rounded UP
+        // (21.10 -> 22, 21.50 -> 22), then the admin minimum is applied, and it never exceeds the subtotal.
+        // advance / due / commission are stored as AMOUNTS on the order, so payouts, refunds,
+        // no-show and reports all keep working. With a whole-taka price the shop-side due is whole too.
+        $wholePercentMinor = (int) (ceil($percentMinor / 100) * 100);
         $minimumOnline = SiteSetting::minimumOnlinePayment();
-        $advanceMinor = max($percentMinor, min(Money::minor($minimumOnline), $subtotalMinor));
-        $raised = $advanceMinor > $percentMinor;
+        $advanceMinor = min($subtotalMinor, max($wholePercentMinor, Money::minor($minimumOnline)));
+        $raised = $advanceMinor > $wholePercentMinor; // the minimum pushed it above the rounded percentage
         $dueMinor = $subtotalMinor - $advanceMinor;
 
         // orders.advance_percent is an integer snapshot used for display ("X% advance") only.
         $effectivePercent = $percent;
-        if ($raised && $subtotalMinor > 0) {
+        if ($advanceMinor !== $wholePercentMinor && $subtotalMinor > 0) {
             $effectivePercent = $dueMinor > 0
                 ? max(1, min(99, (int) round($advanceMinor * 100 / $subtotalMinor)))
                 : 100;

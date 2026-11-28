@@ -50,8 +50,8 @@ class StoreFoodListingRequest extends FormRequest
             'item_quantity' => ['required', 'integer', 'min:1', 'max:1000000'],   // প্রতি অর্ডারে ভেতরে কত পরিমাণ
             'item_unit_id' => ['required', 'exists:item_units,id'],    // সেই পরিমাণের একক (পিস/কেজি)
 
-            'original_price' => ['required', 'numeric', 'min:0.01', 'max:999999.99', 'decimal:0,2'],
-            'discounted_price' => ['required', 'numeric', "min:{$minPrice}", 'max:999999.99', 'decimal:0,2', 'lte:original_price'],
+            'original_price' => ['required', 'integer', 'min:1', 'max:999999'],
+            'discounted_price' => ['required', 'integer', "min:{$minPrice}", 'max:999999', 'lte:original_price'],
 
             'pickup_date' => ['required', 'date', 'after_or_equal:today'],
             'pickup_start_time' => ['required', 'date_format:H:i'],
@@ -90,8 +90,10 @@ class StoreFoodListingRequest extends FormRequest
             'item_unit_id.required' => 'আইটেমের একক নির্বাচন করতে হবে।',
             'item_unit_id.exists' => 'সঠিক একক নির্বাচন করুন।',
             'original_price.required' => 'আসল মূল্য দিতে হবে।',
+            'original_price.integer' => 'আসল মূল্য পূর্ণ টাকায় দিন (পয়সা ছাড়া)।',
             'discounted_price.required' => 'ছাড়ের মূল্য দিতে হবে।',
             'discounted_price.min' => 'ছাড়ের মূল্য কমপক্ষে ৳' . rtrim(rtrim(number_format(SiteSetting::minimumOnlinePayment(), 2, '.', ''), '0'), '.') . ' হতে হবে।',
+            'discounted_price.integer' => 'ছাড়ের মূল্য পূর্ণ টাকায় দিন (পয়সা ছাড়া)।',
             'discounted_price.lte' => 'ছাড়ের মূল্য আসল মূল্যের চেয়ে বেশি হতে পারবে না।',
             'pickup_date.required' => 'পিকআপ তারিখ দিতে হবে।',
             'pickup_date.after_or_equal' => 'পিকআপ তারিখ আজকের আগে হতে পারবে না।',
