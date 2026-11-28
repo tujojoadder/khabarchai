@@ -22,13 +22,13 @@
 
     <section class="p-row">
         <div class="p-col" lang="bn">
-            <h2>১. খাবার ফেরত (Return)</h2>
+            <h2><span class="num">১</span>খাবার ফেরত (Return)</h2>
             <p>দোকানের তৈরি খাবার দ্রুত নষ্ট হয়ে যায়, তাই একবার সংগ্রহ করা খাবার সাধারণভাবে ফেরত নেওয়া হয় না। তবে খাবার
                 নেওয়ার সময়ই যদি দেখেন তা নষ্ট, বাসি-গন্ধযুক্ত বা অর্ডার করা খাবার থেকে ভিন্ন, তাহলে খাবার না নিয়ে সঙ্গে
                 সঙ্গে আমাদের জানান।</p>
         </div>
         <div class="p-col" lang="en">
-            <h2>1. Returning Food</h2>
+            <h2><span class="num">1</span>Returning Food</h2>
             <p>Prepared food spoils quickly, so food that has been collected is generally not taken back. However, if at the
                 time of collection you find the food spoiled, smelling stale or different from what you ordered, do not take
                 it and tell us immediately.</p>
@@ -37,7 +37,7 @@
 
     <section class="p-row">
         <div class="p-col" lang="bn">
-            <h2>২. যেসব ক্ষেত্রে অগ্রিম টাকা ফেরত পাবেন</h2>
+            <h2><span class="num">২</span>যেসব ক্ষেত্রে অগ্রিম টাকা ফেরত পাবেন</h2>
             <ul>
                 <li><strong>টাকা কেটেছে, কিন্তু অর্ডার হয়নি:</strong> পেমেন্ট সফল হলেও যদি খাবার ইতিমধ্যে sold out হয়ে
                     যায় বা সংগ্রহের সময় পার হয়ে যায়, তাহলে আপনার অগ্রিম টাকা সম্পূর্ণ ফেরত দেওয়া হবে।</li>
@@ -47,7 +47,7 @@
             </ul>
         </div>
         <div class="p-col" lang="en">
-            <h2>2. When You Get Your Advance Back</h2>
+            <h2><span class="num">2</span>When You Get Your Advance Back</h2>
             <ul>
                 <li><strong>Money deducted but no order made:</strong> If payment succeeded but the food has already sold
                     out or the collection time has passed, your advance will be refunded in full.</li>
@@ -60,7 +60,7 @@
 
     <section class="p-row">
         <div class="p-col" lang="bn">
-            <h2>৩. যেসব ক্ষেত্রে অগ্রিম টাকা ফেরত হয় না</h2>
+            <h2><span class="num">৩</span>যেসব ক্ষেত্রে অগ্রিম টাকা ফেরত হয় না</h2>
             <ul>
                 <li>পেমেন্ট সফল হওয়ার পর আপনি যদি নির্ধারিত সংগ্রহের সময় পার হওয়ার মধ্যে খাবার না নিতে আসেন, তাহলে অগ্রিম
                     টাকা ফেরত পাওয়া যাবে না। কারণ ওই খাবার আপনার জন্য আলাদা করে রাখা হয়েছিল।</li>
@@ -70,7 +70,7 @@
             <p>বুক করার আগে সংগ্রহের সময় ও ঠিকানা ভালো করে দেখে নিন।</p>
         </div>
         <div class="p-col" lang="en">
-            <h2>3. When Your Advance Is Not Refunded</h2>
+            <h2><span class="num">3</span>When Your Advance Is Not Refunded</h2>
             <ul>
                 <li>If, after successful payment, you do not come to collect the food within the specified collection time,
                     the advance will not be refunded. This is because that food was set aside for you.</li>
@@ -83,12 +83,12 @@
 
     <section class="p-row">
         <div class="p-col" lang="bn">
-            <h2>৪. বাকি টাকা (Due amount)</h2>
+            <h2><span class="num">৪</span>বাকি টাকা (Due amount)</h2>
             <p>বাকি টাকা অনলাইনে নেওয়া হয় না; খাবার সংগ্রহের সময় দোকানে দিতে হয়। তাই এ অংশের কোনো রিফান্ডের প্রশ্ন ওঠে
                 না, তবে খাবার না নিলে বা না পেলে আপনাকে বাকি টাকা দিতে হবে না।</p>
         </div>
         <div class="p-col" lang="en">
-            <h2>4. Due Amount</h2>
+            <h2><span class="num">4</span>Due Amount</h2>
             <p>The remaining amount is not taken online; it is paid at the shop when you collect the food. So no refund
                 question arises for this part, but if you do not collect or do not receive the food, you do not have to pay
                 the remaining amount.</p>
@@ -97,7 +97,7 @@
 
     <section class="p-row">
         <div class="p-col" lang="bn">
-            <h2>৫. রিফান্ড পাওয়ার পদ্ধতি ও সময়</h2>
+            <h2><span class="num">৫</span>রিফান্ড পাওয়ার পদ্ধতি ও সময়</h2>
             <ul>
                 <li>রিফান্ড যে মাধ্যমে (bKash, Nagad, কার্ড ইত্যাদি) টাকা দিয়েছিলেন, সাধারণত সেই মাধ্যমেই ফেরত দেওয়া হয়।
                 </li>
@@ -107,7 +107,7 @@
             </ul>
         </div>
         <div class="p-col" lang="en">
-            <h2>5. Refund Method and Timeline</h2>
+            <h2><span class="num">5</span>Refund Method and Timeline</h2>
             <ul>
                 <li>Refunds are generally made through the same method (bKash, Nagad, card, etc.) you paid with.</li>
                 <li>After verification, refunds are usually processed within 7 to 10 working days. Your bank or mobile
@@ -119,12 +119,12 @@
 
     <section class="p-row">
         <div class="p-col" lang="bn">
-            <h2>৬. রিফান্ড চাইবেন কীভাবে</h2>
+            <h2><span class="num">৬</span>রিফান্ড চাইবেন কীভাবে</h2>
             <p>অর্ডার নম্বর বা transaction ID, মোবাইল নম্বর ও সমস্যার বিবরণসহ যোগাযোগ করুন: ইমেইল: <a
                     href="mailto:{{ $mail }}">{{ $mail }}</a></p>
         </div>
         <div class="p-col" lang="en">
-            <h2>6. How to Request a Refund</h2>
+            <h2><span class="num">6</span>How to Request a Refund</h2>
             <p>Contact us with your order number or transaction ID, mobile number and a description of the problem. Email:
                 <a href="mailto:{{ $mail }}">{{ $mail }}</a>
             </p>
