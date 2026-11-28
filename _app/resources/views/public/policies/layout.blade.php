@@ -62,10 +62,10 @@
                     <a href="{{ route('public.home') }}#how-it-works">যেভাবে কাজ করে</a>
                     <a href="{{ route('public.home') }}#questions">প্রশ্ন ও উত্তর</a>
                     <a class="login" href="{{ route('user.home') }}">লগইন
-                        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <circle cx="12" cy="8" r="4" />
-                            <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+                            <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" />
+                            <path d="M10 17l5-5-5-5M15 12H4" />
                         </svg></a>
                 </nav>
             </div>

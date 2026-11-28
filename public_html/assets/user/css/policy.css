@@ -143,6 +143,12 @@ button:focus-visible {
 .nav .login:hover {
   background: #b83a08;
 }
+.nav .login:hover .ico {
+  transform: translateX(3px);
+}
+.nav .login .ico {
+  transition: transform 0.3s var(--ease);
+}
 .app-search {
   display: none;
 }
@@ -409,26 +415,20 @@ button:focus-visible {
   .app-search {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    height: 46px;
-    padding: 0 6px 0 20px;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px;
     border-radius: 999px;
     background: linear-gradient(135deg, #f26a2e, var(--orange-d));
     color: #fff;
     font-size: 16px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1;
-    box-shadow:
-      0 12px 22px -12px rgba(207, 67, 12, 0.9),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+    box-shadow: 0 12px 22px -12px rgba(207, 67, 12, 0.9);
   }
   .app-search .ico {
-    width: 34px;
-    height: 34px;
-    padding: 8px;
-    border-radius: 50%;
-    background: #fff;
-    color: var(--orange-d);
+    width: 19px;
+    height: 19px;
   }
   .pol-hero {
     padding-top: 28px;

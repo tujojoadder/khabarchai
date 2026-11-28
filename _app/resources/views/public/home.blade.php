@@ -181,7 +181,7 @@
         }
 
         .nav .login:hover .ico {
-            transform: scale(1.15) rotate(-8deg)
+            transform: translateX(3px)
         }
 
         .menu-toggle {
@@ -2345,24 +2345,19 @@
             .app-search {
                 display: inline-flex;
                 align-items: center;
-                gap: 10px;
+                gap: 8px;
                 width: auto;
-                height: 46px;
-                padding: 0 6px 0 20px;
+                height: 44px;
+                padding: 0 20px;
                 border-radius: 999px;
                 font-size: 16px;
-                font-weight: 700;
-                line-height: 1;
-                box-shadow: 0 12px 22px -12px rgba(207, 67, 12, .9), inset 0 0 0 1px rgba(255, 255, 255, .22)
+                font-weight: 600;
+                line-height: 1
             }
 
             .app-search .ico {
-                width: 34px;
-                height: 34px;
-                padding: 8px;
-                border-radius: 50%;
-                background: #fff;
-                color: var(--orange-d)
+                width: 19px;
+                height: 19px
             }
         }
 
@@ -2447,10 +2442,10 @@
                     <a href="#questions">প্রশ্ন ও উত্তর</a>
 
                     <a class="login" href="{{ route('user.home') }}">লগইন
-                        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <circle cx="12" cy="8" r="4" />
-                            <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+                            <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" />
+                            <path d="M10 17l5-5-5-5M15 12H4" />
                         </svg></a>
                 </nav>
             </div>
