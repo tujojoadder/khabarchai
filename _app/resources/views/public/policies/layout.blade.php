@@ -51,14 +51,14 @@
                         src="{{ asset('assets/images/home-logo-v2.png') }}" alt="KhabarChai" width="948"
                         height="280"></a>
                 <a class="app-search"
-                    href="{{ \Illuminate\Support\Facades\Route::has('user.login') ? route('user.login') : route('user.home') }}"><svg
-                        class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    href="{{ \Illuminate\Support\Facades\Route::has('user.login') ? route('user.login') : route('user.home') }}"><span>লগইন</span><svg
+                        class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="8" r="4" />
-                        <path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6" />
-                    </svg><span>লগ ইন</span></a>
+                        <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" />
+                        <path d="M10 17l5-5-5-5M15 12H4" />
+                    </svg></a>
                 <nav class="nav" aria-label="প্রধান নেভিগেশন">
-                    <a class="is-current" href="{{ route('policy.terms') }}">শর্তাবলী</a>
+                    <a class="is-current" href="{{ route('policy.terms') }}">Terms &amp; Conditions</a>
                     <a href="{{ route('public.home') }}#how-it-works">যেভাবে কাজ করে</a>
                     <a href="{{ route('public.home') }}#questions">প্রশ্ন ও উত্তর</a>
                     <a class="login" href="{{ route('user.home') }}">লগইন
@@ -136,12 +136,6 @@
                 <circle cx="12" cy="12" r="9" />
                 <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01" />
             </svg><span>প্রশ্ন</span></a>
-        <a class="tab-cta" href="{{ route('user.home') }}"><svg viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <circle cx="11" cy="11" r="7" />
-                <path d="m20 20-3.5-3.5" />
-            </svg><span>খুঁজুন</span></a>
         <a href="{{ route('public.home') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M3 11.5 12 4l9 7.5M5 10v10h5v-6h4v6h5V10" />
